@@ -49,6 +49,11 @@ int addMessage(Message** messages, int* count,
 void freeMessages(Message** messages, int* count,
     int* capacity) {
 
+    // 메시지마다 따로 할당한 내용(content) 먼저 해제
+    for (int i = 0; i < *count; i++) {
+        free((*messages)[i].content);
+    }
+
     // 동적할당한 메시지 배열 해제
     free(*messages);
 
