@@ -1,15 +1,15 @@
-#pragma warning(disable:4996)
+ï»¿#pragma warning(disable:4996)
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "parser.h"
 
-// ³¯Â¥ ±¸ºĞ¼±ÀÎÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+// ë‚ ì§œ êµ¬ë¶„ì„ ì¸ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
 int dateLine(char* line) {
     int year, month, day;
 
     if (strncmp(line, "--------------- ", 16) == 0 &&
-        sscanf(line + 16, "%d³â %d¿ù %dÀÏ",
+        sscanf(line + 16, "%dë…„ %dì›” %dì¼",
             &year, &month, &day) == 3 &&
         strstr(line + 16, " ---------------") != NULL) {
         return 1;
@@ -18,7 +18,7 @@ int dateLine(char* line) {
     return 0;
 }
 
-// »õ·Î¿î ¸Ş½ÃÁöÀÎÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+// ìƒˆë¡œìš´ ë©”ì‹œì§€ì¸ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
 int newMessage(char* line) {
     char* p;
     char* q;
@@ -26,48 +26,48 @@ int newMessage(char* line) {
     int hour, minute;
     int end = 0;
 
-    // Ã¹ ¹øÂ° ¹®ÀÚ°¡ '['ÀÎÁö È®ÀÎ
+    // ì²« ë²ˆì§¸ ë¬¸ìê°€ '['ì¸ì§€ í™•ì¸
     if (line[0] != '[') {
         return 0;
     }
 
-    // ÀÌ¸§ÀÇ ´İ´Â ´ë°ıÈ£ Ã£±â
+    // ì´ë¦„ì˜ ë‹«ëŠ” ëŒ€ê´„í˜¸ ì°¾ê¸°
     p = strchr(line, ']');
 
     if (p == NULL || p == line + 1) {
         return 0;
     }
 
-    // ½Ã°¢ÀÇ ½ÃÀÛ ´ë°ıÈ£ È®ÀÎ
+    // ì‹œê°ì˜ ì‹œì‘ ëŒ€ê´„í˜¸ í™•ì¸
     if (p[1] != ' ' || p[2] != '[') {
         return 0;
     }
 
-    // ½Ã°¢ÀÇ ´İ´Â ´ë°ıÈ£ Ã£±â
+    // ì‹œê°ì˜ ë‹«ëŠ” ëŒ€ê´„í˜¸ ì°¾ê¸°
     q = strchr(p + 3, ']');
 
     if (q == NULL) {
         return 0;
     }
 
-    // ¿ÀÀü ¶Ç´Â ¿ÀÈÄ ½Ã°¢ Çü½ÄÀÎÁö È®ÀÎ
+    // ì˜¤ì „ ë˜ëŠ” ì˜¤í›„ ì‹œê° í˜•ì‹ì¸ì§€ í™•ì¸
     if (sscanf(p + 3, "%19s %d:%d%n",
         ampm, &hour, &minute, &end) != 3) {
         return 0;
     }
 
-    // ½Ã°¢ Á¤º¸°¡ ³¡³ª´Â À§Ä¡ È®ÀÎ
+    // ì‹œê° ì •ë³´ê°€ ëë‚˜ëŠ” ìœ„ì¹˜ í™•ì¸
     if (p + 3 + end != q) {
         return 0;
     }
 
-    // ¿ÀÀü ¶Ç´Â ¿ÀÈÄÀÎÁö È®ÀÎ
-    if (strcmp(ampm, "¿ÀÀü") != 0 &&
-        strcmp(ampm, "¿ÀÈÄ") != 0) {
+    // ì˜¤ì „ ë˜ëŠ” ì˜¤í›„ì¸ì§€ í™•ì¸
+    if (strcmp(ampm, "ì˜¤ì „") != 0 &&
+        strcmp(ampm, "ì˜¤í›„") != 0) {
         return 0;
     }
 
-    // ¿Ã¹Ù¸¥ ½Ã°¢ ¹üÀ§ÀÎÁö È®ÀÎ
+    // ì˜¬ë°”ë¥¸ ì‹œê° ë²”ìœ„ì¸ì§€ í™•ì¸
     if (hour < 1 || hour > 12 ||
         minute < 0 || minute > 59) {
         return 0;
@@ -76,96 +76,96 @@ int newMessage(char* line) {
     return 1;
 }
 
-// ³¯Â¥ ±¸ºĞ¼±¿¡¼­ ³¯Â¥¸¦ ÃßÃâÇÏ´Â ÇÔ¼ö
+// ë‚ ì§œ êµ¬ë¶„ì„ ì—ì„œ ë‚ ì§œë¥¼ ì¶”ì¶œí•˜ëŠ” í•¨ìˆ˜
 void dateCheck(char* line, char* date) {
     int year, month, day;
 
-    // ³¯Â¥ Á¤º¸¸¦ Á¤¼ö·Î ÃßÃâ
-    sscanf(line + 16, "%d³â %d¿ù %dÀÏ",
+    // ë‚ ì§œ ì •ë³´ë¥¼ ì •ìˆ˜ë¡œ ì¶”ì¶œ
+    sscanf(line + 16, "%dë…„ %dì›” %dì¼",
         &year, &month, &day);
 
-    // ³¯Â¥¸¦ ¹®ÀÚ¿­·Î ÀúÀå
-    sprintf(date, "%d³â %d¿ù %dÀÏ",
+    // ë‚ ì§œë¥¼ ë¬¸ìì—´ë¡œ ì €ì¥
+    sprintf(date, "%dë…„ %dì›” %dì¼",
         year, month, day);
 }
 
-// ÀÌ¸§, ³¯Â¥, ½Ã°¢, ³»¿ëÀ» ºĞ¸®ÇÏ´Â ÇÔ¼ö
+// ì´ë¦„, ë‚ ì§œ, ì‹œê°, ë‚´ìš©ì„ ë¶„ë¦¬í•˜ëŠ” í•¨ìˆ˜
 int splitMessage(char* line, char* date, Message* m) {
     char* p;
     char* q;
     char* start;
     int len;
 
-    // Ã¹ ¹øÂ° ´İ´Â ´ë°ıÈ£ Ã£±â
+    // ì²« ë²ˆì§¸ ë‹«ëŠ” ëŒ€ê´„í˜¸ ì°¾ê¸°
     p = strchr(line, ']');
 
-    // º¸³½ »ç¶÷ ÀÌ¸§ ±æÀÌ °è»ê
+    // ë³´ë‚¸ ì‚¬ëŒ ì´ë¦„ ê¸¸ì´ ê³„ì‚°
     len = (int)(p - line - 1);
 
-    // ÀÌ¸§ÀÇ ÀúÀå °ø°£ È®ÀÎ
+    // ì´ë¦„ì˜ ì €ì¥ ê³µê°„ í™•ì¸
     if (len >= sizeof(m->sender)) {
         return 0;
     }
 
-    // º¸³½ »ç¶÷ ÀÌ¸§ ÀúÀå
+    // ë³´ë‚¸ ì‚¬ëŒ ì´ë¦„ ì €ì¥
     strncpy(m->sender, line + 1, len);
     m->sender[len] = '\0';
 
-    // ³¯Â¥ ÀúÀå
+    // ë‚ ì§œ ì €ì¥
     strcpy(m->date, date);
 
-    // ½Ã°¢ÀÇ ½ÃÀÛ°ú ³¡ À§Ä¡ Ã£±â
+    // ì‹œê°ì˜ ì‹œì‘ê³¼ ë ìœ„ì¹˜ ì°¾ê¸°
     start = p + 3;
     q = strchr(start, ']');
 
-    // ½Ã°¢ ¹®ÀÚ¿­ ±æÀÌ °è»ê
+    // ì‹œê° ë¬¸ìì—´ ê¸¸ì´ ê³„ì‚°
     len = (int)(q - start);
 
-    // ½Ã°¢ÀÇ ÀúÀå °ø°£ È®ÀÎ
+    // ì‹œê°ì˜ ì €ì¥ ê³µê°„ í™•ì¸
     if (len >= sizeof(m->time)) {
         return 0;
     }
 
-    // ½Ã°¢ ÀúÀå
+    // ì‹œê° ì €ì¥
     strncpy(m->time, start, len);
     m->time[len] = '\0';
 
-    // ¸Ş½ÃÁö ³»¿ëÀÇ ½ÃÀÛ À§Ä¡ Ã£±â
+    // ë©”ì‹œì§€ ë‚´ìš©ì˜ ì‹œì‘ ìœ„ì¹˜ ì°¾ê¸°
     start = q + 1;
 
-    // °ø¹éÀÌ Á¸ÀçÇÏ¸é ÇÑ Ä­ ÀÌµ¿
+    // ê³µë°±ì´ ì¡´ì¬í•˜ë©´ í•œ ì¹¸ ì´ë™
     if (*start == ' ') {
         start++;
     }
 
-    // ¸Ş½ÃÁö ³»¿ëÀÇ ÀúÀå °ø°£ È®ÀÎ
+    // ë©”ì‹œì§€ ë‚´ìš©ì˜ ì €ì¥ ê³µê°„ í™•ì¸
     if (strlen(start) >= sizeof(m->content)) {
         return 0;
     }
 
-    // ¸Ş½ÃÁö ³»¿ë ÀúÀå
+    // ë©”ì‹œì§€ ë‚´ìš© ì €ì¥
     strcpy(m->content, start);
 
     return 1;
 }
 
-// ¿©·¯ ÁÙÀÎ ¸Ş½ÃÁö¸¦ ÀÌ¾î ºÙÀÌ´Â ÇÔ¼ö
+// ì—¬ëŸ¬ ì¤„ì¸ ë©”ì‹œì§€ë¥¼ ì´ì–´ ë¶™ì´ëŠ” í•¨ìˆ˜
 int appendContent(Message* m, char* line) {
 
-    // ¹è¿­ÀÇ ÀúÀå °ø°£À» ÃÊ°úÇÏ´ÂÁö È®ÀÎ
+    // ë°°ì—´ì˜ ì €ì¥ ê³µê°„ì„ ì´ˆê³¼í•˜ëŠ”ì§€ í™•ì¸
     if (strlen(m->content) + strlen(line) + 2
         > sizeof(m->content)) {
         return 0;
     }
 
-    // ÁÙ¹Ù²Ş ÈÄ »õ·Î¿î ³»¿ë Ãß°¡
+    // ì¤„ë°”ê¿ˆ í›„ ìƒˆë¡œìš´ ë‚´ìš© ì¶”ê°€
     strcat(m->content, "\n");
     strcat(m->content, line);
 
     return 1;
 }
 
-// ÆÄÀÏÀ» ¿­°í ÀüÃ¼ ¸Ş½ÃÁö¸¦ ÀúÀåÇÏ´Â ÇÔ¼ö
+// íŒŒì¼ì„ ì—´ê³  ì „ì²´ ë©”ì‹œì§€ë¥¼ ì €ì¥í•˜ëŠ” í•¨ìˆ˜
 int loadFile(char* filename, Message** messages,
     int* count, int* capacity) {
 
@@ -175,54 +175,54 @@ int loadFile(char* filename, Message** messages,
     Message m = { 0 };
     int hasMessage = 0;
 
-    // »õ ÆÄÀÏÀÇ µ¥ÀÌÅÍ¸¦ ÀúÀåÇÒ ÀÓ½Ã º¯¼ö
+    // ìƒˆ íŒŒì¼ì˜ ë°ì´í„°ë¥¼ ì €ì¥í•  ì„ì‹œ ë³€ìˆ˜
     Message* newMessages = NULL;
     int newCount = 0;
     int newCapacity = 0;
 
-    // ÆÄÀÏ ¿­±â
+    // íŒŒì¼ ì—´ê¸°
     fp = fopen(filename, "r");
 
-    // ÆÄÀÏ ¿­±â ½ÇÆĞ È®ÀÎ
+    // íŒŒì¼ ì—´ê¸° ì‹¤íŒ¨ í™•ì¸
     if (fp == NULL) {
-        printf("ÆÄÀÏÀ» ¿­ ¼ö ¾ø½À´Ï´Ù.\n");
+        printf("íŒŒì¼ì„ ì—´ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.\n");
         return 0;
     }
 
-    // ÆÄÀÏÀ» ³¡±îÁö ÇÑ ÁÙ¾¿ ÀĞ±â
+    // íŒŒì¼ì„ ëê¹Œì§€ í•œ ì¤„ì”© ì½ê¸°
     while (fgets(line, sizeof(line), fp) != NULL) {
 
-        // ÇÑ ÁÙÀÌ ¹è¿­ Å©±â¸¦ ÃÊ°úÇÏ´Â °æ¿ì
+        // í•œ ì¤„ì´ ë°°ì—´ í¬ê¸°ë¥¼ ì´ˆê³¼í•˜ëŠ” ê²½ìš°
         if (strchr(line, '\n') == NULL &&
             strlen(line) == sizeof(line) - 1) {
             goto fail;
         }
 
-        // ¹®ÀÚ¿­ ³¡ÀÇ ÁÙ¹Ù²Ş ¹®ÀÚ Á¦°Å
+        // ë¬¸ìì—´ ëì˜ ì¤„ë°”ê¿ˆ ë¬¸ì ì œê±°
         line[strcspn(line, "\r\n")] = '\0';
 
-        // ³¯Â¥ ±¸ºĞ¼±ÀÎ °æ¿ì
+        // ë‚ ì§œ êµ¬ë¶„ì„ ì¸ ê²½ìš°
         if (dateLine(line)) {
 
-            // ³¯Â¥ °»½Å
+            // ë‚ ì§œ ê°±ì‹ 
             dateCheck(line, date);
             hasMessage = 0;
         }
 
-        // »õ·Î¿î ¸Ş½ÃÁöÀÎ °æ¿ì
+        // ìƒˆë¡œìš´ ë©”ì‹œì§€ì¸ ê²½ìš°
         else if (newMessage(line)) {
 
-            // ³¯Â¥°¡ ³ª¿À±â ÀüÀÇ ³»¿ëÀº ¹«½Ã
+            // ë‚ ì§œê°€ ë‚˜ì˜¤ê¸° ì „ì˜ ë‚´ìš©ì€ ë¬´ì‹œ
             if (date[0] == '\0') {
                 continue;
             }
 
-            // ¸Ş½ÃÁö Á¤º¸¸¦ ºĞ¸®ÇÏ¿© ±¸Á¶Ã¼¿¡ ÀúÀå
+            // ë©”ì‹œì§€ ì •ë³´ë¥¼ ë¶„ë¦¬í•˜ì—¬ êµ¬ì¡°ì²´ì— ì €ì¥
             if (!splitMessage(line, date, &m)) {
                 goto fail;
             }
 
-            // µ¿ÀûÇÒ´ç ¹è¿­¿¡ ¸Ş½ÃÁö Ãß°¡
+            // ë™ì í• ë‹¹ ë°°ì—´ì— ë©”ì‹œì§€ ì¶”ê°€
             if (!addMessage(&newMessages, &newCount,
                 &newCapacity, m)) {
                 goto fail;
@@ -231,10 +231,10 @@ int loadFile(char* filename, Message** messages,
             hasMessage = 1;
         }
 
-        // ÀÌÀü ¸Ş½ÃÁöÀÇ ÀÌ¾îÁö´Â ³»¿ëÀÎ °æ¿ì
+        // ì´ì „ ë©”ì‹œì§€ì˜ ì´ì–´ì§€ëŠ” ë‚´ìš©ì¸ ê²½ìš°
         else if (hasMessage) {
 
-            // ÀÌÀü ¸Ş½ÃÁö¿¡ ³»¿ë Ãß°¡
+            // ì´ì „ ë©”ì‹œì§€ì— ë‚´ìš© ì¶”ê°€
             if (!appendContent(
                 &newMessages[newCount - 1], line)) {
                 goto fail;
@@ -242,35 +242,35 @@ int loadFile(char* filename, Message** messages,
         }
     }
 
-    // ÆÄÀÏ ÀĞ±â ¿À·ù È®ÀÎ
+    // íŒŒì¼ ì½ê¸° ì˜¤ë¥˜ í™•ì¸
     if (ferror(fp)) {
         goto fail;
     }
 
-    // ÆÄÀÏ ´İ±â
+    // íŒŒì¼ ë‹«ê¸°
     fclose(fp);
 
-    // ±âÁ¸ ¸Ş½ÃÁö ¹è¿­ÀÇ ¸Ş¸ğ¸® ÇØÁ¦
+    // ê¸°ì¡´ ë©”ì‹œì§€ ë°°ì—´ì˜ ë©”ëª¨ë¦¬ í•´ì œ
     freeMessages(messages, count, capacity);
 
-    // »õ·Î ÀĞÀº ¸Ş½ÃÁö ¹è¿­ Àü´Ş
+    // ìƒˆë¡œ ì½ì€ ë©”ì‹œì§€ ë°°ì—´ ì „ë‹¬
     *messages = newMessages;
     *count = newCount;
     *capacity = newCapacity;
 
-    printf("ÆÄÀÏ ºÒ·¯¿À±â ¿Ï·á!\n");
+    printf("íŒŒì¼ ë¶ˆëŸ¬ì˜¤ê¸° ì™„ë£Œ!\n");
 
     return 1;
 
 fail:
 
-    // ¿À·ù ¹ß»ı ½Ã ÆÄÀÏ ´İ±â
+    // ì˜¤ë¥˜ ë°œìƒ ì‹œ íŒŒì¼ ë‹«ê¸°
     fclose(fp);
 
-    // ÀÓ½Ã µ¥ÀÌÅÍÀÇ ¸Ş¸ğ¸® ÇØÁ¦
+    // ì„ì‹œ ë°ì´í„°ì˜ ë©”ëª¨ë¦¬ í•´ì œ
     freeMessages(&newMessages, &newCount, &newCapacity);
 
-    printf("¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù.\n");
+    printf("ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤.\n");
 
     return 0;
 }
