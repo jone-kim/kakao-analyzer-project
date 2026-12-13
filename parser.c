@@ -247,6 +247,13 @@ int loadFile(char* filename, Message** messages,
         goto fail;
     }
 
+    // 메시지를 하나도 못 찾은 경우 (형식이나 인코딩이 다른 파일)
+    // 기존에 불러온 데이터는 그대로 둔다
+    if (newCount == 0) {
+        printf("메시지를 찾지 못했습니다. 파일 인코딩(ANSI)을 확인하세요.\n");
+        goto fail;
+    }
+
     // 파일 닫기
     fclose(fp);
 
