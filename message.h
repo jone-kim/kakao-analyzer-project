@@ -1,19 +1,19 @@
-#ifndef MESSAGE_H
+ï»¿#ifndef MESSAGE_H
 #define MESSAGE_H
 
-// ¸Ş½ÃÁö ÇÑ °ÇÀ» ÀúÀåÇÏ´Â ±¸Á¶Ã¼
+// ë©”ì‹œì§€ í•œ ê±´ì„ ì €ì¥í•˜ëŠ” êµ¬ì¡°ì²´
 typedef struct {
-    char sender[100];     // º¸³½ »ç¶÷
-    char date[50];        // º¸³½ ³¯Â¥
-    char time[30];        // º¸³½ ½Ã°¢
-    char content[4096];   // ¸Ş½ÃÁö ³»¿ë
+    char sender[100];     // ë³´ë‚¸ ì‚¬ëŒ
+    char date[50];        // ë³´ë‚¸ ë‚ ì§œ
+    char time[30];        // ë³´ë‚¸ ì‹œê°
+    char* content;        // ë©”ì‹œì§€ ë‚´ìš© (ê¸¸ì´ì— ë§ê²Œ ë™ì í• ë‹¹)
 } Message;
 
-// ¸Ş½ÃÁö ÀúÀå ÇÔ¼ö ¼±¾ğ
+// ë©”ì‹œì§€ ì €ì¥ í•¨ìˆ˜ ì„ ì–¸
 int addMessage(Message** messages, int* count,
     int* capacity, Message newMessage);
 
-// µ¿ÀûÇÒ´ç ¸Ş¸ğ¸® ÇØÁ¦ ÇÔ¼ö ¼±¾ğ
+// ë™ì í• ë‹¹ ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜ ì„ ì–¸
 void freeMessages(Message** messages, int* count,
     int* capacity);
 
