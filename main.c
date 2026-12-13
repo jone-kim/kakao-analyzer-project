@@ -1,123 +1,40 @@
-#pragma warning(disable:4996)
+ï»¿#pragma warning(disable:4996)
 #include <stdio.h>
-#include <string.h>
 #include "message.h"
-#include "parser.h"
-#include "calcul.h"
-
-// ¸Þ´º Ãâ·Â ÇÔ¼ö ¼±¾ð
-void printMenu(void);
+#include "menu.h"
 
 int main(void) {
 
-    // ¸Þ½ÃÁö ¹è¿­ ¹× º¯¼ö ÃÊ±âÈ­
+    // ë©”ì‹œì§€ ë°°ì—´ ë° ë³€ìˆ˜ ì´ˆê¸°í™”
     Message* messages = NULL;
     int count = 0;
     int capacity = 0;
     int choice;
-    int member;
-    int ch;
-    char filename[1024];
 
-    // Á¾·á¸¦ ¼±ÅÃÇÒ ¶§±îÁö ¹Ýº¹
+    // ì¢…ë£Œë¥¼ ì„ íƒí•  ë•Œê¹Œì§€ ë°˜ë³µ
     while (1) {
 
         printMenu();
+        choice = readChoice();
 
-        // ¸Þ´º ¹øÈ£ ÀÔ·Â
-        if (scanf("%d", &choice) != 1) {
-
-            if (feof(stdin)) {
-                break;
-            }
-
-            printf("Àß¸øµÈ ÀÔ·ÂÀÔ´Ï´Ù.\n");
-
-            // ÀÔ·Â ¹öÆÛ ºñ¿ì±â
-            while (1) {
-                ch = getchar();
-
-                if (ch == '\n' || ch == EOF) {
-                    break;
-                }
-            }
-
-            continue;
-        }
-
-        // ÀÔ·Â ¹öÆÛ¿¡ ³²¾Æ ÀÖ´Â ¹®ÀÚ Á¦°Å
-        while (1) {
-            ch = getchar();
-
-            if (ch == '\n' || ch == EOF) {
-                break;
-            }
-        }
-
-        // 1. ÆÄÀÏ ºÒ·¯¿À±â
         if (choice == 1) {
-
-            printf("ºÒ·¯¿Ã ÆÄÀÏ¸íÀ» ÀÔ·ÂÇÏ¼¼¿ä: ");
-
-            if (fgets(filename, sizeof(filename), stdin) == NULL) {
-                break;
-            }
-
-            // ÆÄÀÏ¸í ³¡ÀÇ ÁÙ¹Ù²Þ ¹®ÀÚ Á¦°Å
-            filename[strcspn(filename, "\r\n")] = '\0';
-
-            // ÆÄÀÏ ºÒ·¯¿À±â
-            if (loadFile(filename, &messages, &count, &capacity) == 1) {
-                printf("ÃÑ %d°³ÀÇ ¸Þ½ÃÁö¸¦ ºÒ·¯¿Ô½À´Ï´Ù.\n", count);
-            }
+            menuLoadFile(&messages, &count, &capacity);
         }
-
-        // 2. ±âº» Á¤º¸ Ãâ·Â
         else if (choice == 2) {
-
-            // ÀúÀåµÈ ¸Þ½ÃÁö°¡ ¾ø´Â °æ¿ì
-            if (messages == NULL || count == 0) {
-                printf("¸ÕÀú ´ëÈ­ ÆÄÀÏÀ» ºÒ·¯¿Í ÁÖ¼¼¿ä.\n");
-            }
-
-            else {
-
-                // Âü¿©ÀÚ ¼ö °è»ê
-                member = countMember(messages, count);
-
-                // ±âº» Á¤º¸ Ãâ·Â
-                printf("\n========== ±âº» Á¤º¸ ==========\n");
-                printf("ÃÑ ¸Þ½ÃÁö ¼ö: %d°³\n", count);
-                printf("Âü¿©ÀÚ ¼ö: %d¸í\n", member);
-                printf("===============================\n");
-            }
+            menuBasicInfo(messages, count);
         }
-
-        // 0. ÇÁ·Î±×·¥ Á¾·á
         else if (choice == 0) {
             break;
         }
-
-        // Àß¸øµÈ ¸Þ´º ¹øÈ£ ÀÔ·Â
         else {
-            printf("Àß¸øµÈ ¸Þ´º ¹øÈ£ÀÔ´Ï´Ù.\n");
+            printf("ìž˜ëª»ëœ ë©”ë‰´ ë²ˆí˜¸ìž…ë‹ˆë‹¤.\n");
         }
     }
 
-    // µ¿ÀûÇÒ´ç ¸Þ¸ð¸® ÇØÁ¦
+    // ë™ì í• ë‹¹ ë©”ëª¨ë¦¬ í•´ì œ
     freeMessages(&messages, &count, &capacity);
 
-    printf("ÇÁ·Î±×·¥À» Á¾·áÇÕ´Ï´Ù.\n");
+    printf("í”„ë¡œê·¸ëž¨ì„ ì¢…ë£Œí•©ë‹ˆë‹¤.\n");
 
     return 0;
-}
-
-// ¸Þ´º Ãâ·Â ÇÔ¼ö
-void printMenu(void) {
-
-    printf("\n========== Ä«Ä«¿ÀÅå ºÐ¼®±â ==========\n");
-    printf("1. ÆÄÀÏ ºÒ·¯¿À±â\n");
-    printf("2. ±âº» Á¤º¸ (ÃÑ ¸Þ½ÃÁö ¼ö, Âü¿©ÀÚ ¼ö)\n");
-    printf("0. Á¾·á\n");
-    printf("¼±ÅÃ > ");
 }
