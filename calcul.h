@@ -1,4 +1,4 @@
-#ifndef CALCUL_H
+﻿#ifndef CALCUL_H
 #define CALCUL_H
 
 #include "message.h"

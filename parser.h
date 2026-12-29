@@ -1,25 +1,25 @@
-#ifndef PARSER_H
+ï»¿#ifndef PARSER_H
 #define PARSER_H
 
 #include "message.h"
 
-// ÆÄÀÏ ºÒ·¯¿À±â
+// íŒŒì¼ ë¶ˆëŸ¬ì˜¤ê¸°
 int loadFile(char* filename, Message** messages,
     int* count, int* capacity);
 
-// ³¯Â¥ ±¸ºĞ¼± È®ÀÎ
+// ë‚ ì§œ êµ¬ë¶„ì„  í™•ì¸
 int dateLine(char* line);
 
-// »õ·Î¿î ¸Ş½ÃÁöÀÎÁö È®ÀÎ
+// ìƒˆë¡œìš´ ë©”ì‹œì§€ì¸ì§€ í™•ì¸
 int newMessage(char* line);
 
-// ³¯Â¥ Á¤º¸ ÃßÃâ
+// ë‚ ì§œ ì •ë³´ ì¶”ì¶œ
 void dateCheck(char* line, char* date);
 
-// ÀÌ¸§, ½Ã°¢, ³»¿ë ºĞ¸®
+// ì´ë¦„, ì‹œê°, ë‚´ìš© ë¶„ë¦¬
 int splitMessage(char* line, char* date, Message* m);
 
-// ¿©·¯ ÁÙ ¸Ş½ÃÁö ÀÌ¾î ºÙÀÌ±â
+// ì—¬ëŸ¬ ì¤„ ë©”ì‹œì§€ ì´ì–´ ë¶™ì´ê¸°
 int appendContent(Message* m, char* line);
 
 #endif

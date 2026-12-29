@@ -1,24 +1,24 @@
-#pragma warning(disable:4996)
+ï»¿#pragma warning(disable:4996)
 #include <stdio.h>
 #include <string.h>
 #include "calcul.h"
 
-// Âü¿©ÀÚ ¼ö °è»ê ÇÔ¼ö
+// ì°¸ì—¬ì ìˆ˜ ê³„ì‚° í•¨ìˆ˜
 int countMember(Message* messages, int count) {
 
     int member = 0;
     int duplicate;
 
-    // ÀüÃ¼ ¸Ş½ÃÁö¸¦ ¼ø¼­´ë·Î °Ë»ç
+    // ì „ì²´ ë©”ì‹œì§€ë¥¼ ìˆœì„œëŒ€ë¡œ ê²€ì‚¬
     for (int i = 0; i < count; i++) {
 
-        // Áßº¹ ¿©ºÎ ÃÊ±âÈ­
+        // ì¤‘ë³µ ì—¬ë¶€ ì´ˆê¸°í™”
         duplicate = 0;
 
-        // ÇöÀç ¸Ş½ÃÁöº¸´Ù ¾Õ¿¡ ÀÖ´Â ¸Ş½ÃÁö °Ë»ç
+        // í˜„ì¬ ë©”ì‹œì§€ë³´ë‹¤ ì•ì— ìˆëŠ” ë©”ì‹œì§€ ê²€ì‚¬
         for (int j = 0; j < i; j++) {
 
-            // º¸³½ »ç¶÷ÀÇ ÀÌ¸§ ºñ±³
+            // ë³´ë‚¸ ì‚¬ëŒì˜ ì´ë¦„ ë¹„êµ
             if (strcmp(messages[i].sender,
                 messages[j].sender) == 0) {
 
@@ -27,7 +27,7 @@ int countMember(Message* messages, int count) {
             }
         }
 
-        // Áßº¹µÇÁö ¾Ê´Â ÀÌ¸§ÀÌ¸é Âü¿©ÀÚ ¼ö Áõ°¡
+        // ì¤‘ë³µë˜ì§€ ì•ŠëŠ” ì´ë¦„ì´ë©´ ì°¸ì—¬ì ìˆ˜ ì¦ê°€
         if (duplicate == 0) {
             member++;
         }
