@@ -138,8 +138,10 @@ int splitMessage(char* line, char* date, Message* m) {
         start++;
     }
 
-    // 메시지 내용의 저장 공간 확인
-    if (strlen(start) >= sizeof(m->content)) {
+    // 내용 길이 + '\0' 만큼만 동적할당
+    m->content = malloc(strlen(start) + 1);
+
+    if (m->content == NULL) {
         return 0;
     }
 
@@ -152,11 +154,15 @@ int splitMessage(char* line, char* date, Message* m) {
 // 여러 줄인 메시지를 이어 붙이는 함수
 int appendContent(Message* m, char* line) {
 
-    // 배열의 저장 공간을 초과하는지 확인
-    if (strlen(m->content) + strlen(line) + 2
-        > sizeof(m->content)) {
+    // 기존 내용 + '\n' + 새 줄 + '\0' 만큼 공간 늘리기
+    char* temp = realloc(m->content,
+        strlen(m->content) + 1 + strlen(line) + 1);
+
+    if (temp == NULL) {
         return 0;
     }
+
+    m->content = temp;
 
     // 줄바꿈 후 새로운 내용 추가
     strcat(m->content, "\n");
@@ -225,6 +231,7 @@ int loadFile(char* filename, Message** messages,
             // 동적할당 배열에 메시지 추가
             if (!addMessage(&newMessages, &newCount,
                 &newCapacity, m)) {
+                free(m.content);   // 배열에 못 넣은 내용은 여기서 해제
                 goto fail;
             }
 

@@ -6,7 +6,7 @@ typedef struct {
     char sender[100];     // 보낸 사람
     char date[50];        // 보낸 날짜
     char time[30];        // 보낸 시각
-    char content[4096];   // 메시지 내용
+    char* content;        // 메시지 내용 (길이에 맞게 동적할당)
 } Message;
 
 // 메시지 저장 함수 선언
