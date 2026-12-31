@@ -22,7 +22,9 @@ int main(void) {
         else if (choice == 2) {
             menuBasicInfo(&list);
         }
-
+        else if (choice == 3) {
+            menuTimeStats(&list);
+        }
         else if (choice == 0) {
             break;
         }

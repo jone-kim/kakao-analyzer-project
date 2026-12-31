@@ -23,6 +23,7 @@ void printMenu(void) {
     printf("\n========== 카카오톡 분석기 ==========\n");
     printf("1. 파일 불러오기\n");
     printf("2. 기본 정보 (총 메시지 수, 참여자 수)\n");
+    printf("3. 시간대 / 요일별 메시지 수\n");
     printf("0. 종료\n");
     printf("선택 > ");
 }
@@ -72,4 +73,33 @@ void menuBasicInfo(const SList* list) {
     printf("\n========== 기본 정보 ==========\n");
     printf("총 메시지 수: %d개\n", list->count);
     printf("참여자 수: %d명\n", countMember(list));
+}
+void menuTimeStats(const SList* list) {
+    int hourly[24];
+    int weekday[7];
+
+    const char* days[7] = {
+        "월요일", "화요일", "수요일", "목요일",
+        "금요일", "토요일", "일요일"
+    };
+
+    if (list->count == 0) {
+        printf("먼저 대화 파일을 불러와 주세요.\n");
+        return;
+    }
+
+    countHourly(list, hourly);
+    countWeekday(list, weekday);
+
+    printf("\n========== 시간대별 메시지 수 ==========\n");
+
+    for (int i = 0; i < 24; i++) {
+        printf("%02d시: %d개\n", i, hourly[i]);
+    }
+
+    printf("\n========== 요일별 메시지 수 ==========\n");
+
+    for (int i = 0; i < 7; i++) {
+        printf("%s: %d개\n", days[i], weekday[i]);
+    }
 }
