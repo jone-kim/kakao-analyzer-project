@@ -148,8 +148,7 @@ int appendContent(Message* m, char* line) {
     return 1;
 }
 
-int loadFile(char* filename, Message** messages,
-    int* count, int* capacity) {
+int loadFile(char* filename, SList* list) {
 
     FILE* fp;
     char line[8192];
@@ -157,15 +156,19 @@ int loadFile(char* filename, Message** messages,
     Message m = { 0 };
     int hasMessage = 0;
 
-    // 파일 불러오기에 실패해도 기존 데이터를 유지하기 위해 임시 배열 사용
-    Message* newMessages = NULL;
-    int newCount = 0;
-    int newCapacity = 0;
+    // 파일 불러오기에 실패해도 기존 데이터를 유지하기 위해 임시 리스트 사용
+    SList newList;
 
     fp = fopen(filename, "r");
 
     if (fp == NULL) {
         printf("파일을 열 수 없습니다.\n");
+        return 0;
+    }
+
+    if (!slist_init(&newList)) {
+        fclose(fp);
+        printf("메모리 할당에 실패했습니다.\n");
         return 0;
     }
 
@@ -197,20 +200,18 @@ int loadFile(char* filename, Message** messages,
                 goto fail;
             }
 
-            if (!addMessage(&newMessages, &newCount,
-                &newCapacity, m)) {
-                free(m.content);   // 배열에 저장되지 않은 내용은 직접 해제
+            if (!slist_push_back(&newList, m)) {
+                free(m.content);
                 goto fail;
             }
 
             hasMessage = 1;
         }
 
-        // 새로운 메시지 형식이 아니면 이전 메시지의 이어지는 내용으로 처리
+        // 새로운 메시지 형식이 아니면 마지막 노드의 내용에 추가
         else if (hasMessage) {
 
-            if (!appendContent(
-                &newMessages[newCount - 1], line)) {
+            if (!appendContent(&newList.last->data, line)) {
                 goto fail;
             }
         }
@@ -221,19 +222,17 @@ int loadFile(char* filename, Message** messages,
     }
 
     // 형식이나 인코딩이 다른 파일을 불러온 경우 기존 데이터 유지
-    if (newCount == 0) {
+    if (newList.count == 0) {
         printf("메시지를 찾지 못했습니다. 파일 인코딩(ANSI)을 확인하세요.\n");
         goto fail;
     }
 
     fclose(fp);
 
-    // 파일을 정상적으로 읽은 경우에만 기존 데이터를 새 데이터로 교체
-    freeMessages(messages, count, capacity);
+    // 파일을 정상적으로 읽은 경우에만 기존 리스트를 새 리스트로 교체
+    slist_destroy(list);
 
-    *messages = newMessages;
-    *count = newCount;
-    *capacity = newCapacity;
+    *list = newList;
 
     printf("파일 불러오기 완료!\n");
 
@@ -241,10 +240,10 @@ int loadFile(char* filename, Message** messages,
 
 fail:
 
-    // 오류 발생 시 임시 데이터만 해제하여 기존 데이터 유지
+    // 오류 발생 시 임시 리스트만 해제하여 기존 데이터 유지
     fclose(fp);
 
-    freeMessages(&newMessages, &newCount, &newCapacity);
+    slist_destroy(&newList);
 
     printf("오류가 발생했습니다.\n");
 

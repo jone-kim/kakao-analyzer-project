@@ -1,35 +1,38 @@
-﻿
-#include <stdio.h>
-#include "message.h"
+﻿#include <stdio.h>
+#include "slist.h"
 #include "menu.h"
 
 int main(void) {
-
-    Message* messages = NULL;
-    int count = 0;
-    int capacity = 0;
+    SList list;
     int choice;
 
-    while (1) {
+    if (!slist_init(&list)) {
+        printf("메모리 할당에 실패했습니다.\n");
+        return 1;
+    }
 
+    while (1) {
         printMenu();
         choice = readChoice();
 
         if (choice == 1) {
-            menuLoadFile(&messages, &count, &capacity);
+            menuLoadFile(&list);
         }
+
         else if (choice == 2) {
-            menuBasicInfo(messages, count);
+            menuBasicInfo(&list);
         }
+
         else if (choice == 0) {
             break;
         }
+
         else {
-            printf("잘못된 메뉴 번호입니다.\n");
+            printf("잘못된 메뉴 선택입니다.\n");
         }
     }
 
-    freeMessages(&messages, &count, &capacity);
+    slist_destroy(&list);
 
     printf("프로그램을 종료합니다.\n");
 

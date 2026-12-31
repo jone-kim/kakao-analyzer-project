@@ -1,8 +1,8 @@
 ﻿#ifndef STATS_H
 #define STATS_H
 
-#include "message.h"
+#include "slist.h"
 
-int countMember(Message* messages, int count);
+int countMember(const SList* list);
 
 #endif

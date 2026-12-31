@@ -9,10 +9,6 @@ typedef struct {
     char* content;    // 메시지 길이에 맞게 동적할당
 } Message;
 
-int addMessage(Message** messages, int* count,
-    int* capacity, Message newMessage);
 
-void freeMessages(Message** messages, int* count,
-    int* capacity);
 
 #endif

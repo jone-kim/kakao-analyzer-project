@@ -45,32 +45,31 @@ int readChoice(void) {
     return choice;
 }
 
-void menuLoadFile(Message** messages, int* count, int* capacity) {
+void menuLoadFile(SList* list) {
     char filename[1024];
 
-    printf("불러올 파일명을 입력하세요: ");
+    printf("파일 경로를 입력하세요: ");
 
     if (fgets(filename, sizeof(filename), stdin) == NULL) {
         return;
     }
 
-    // 파일 경로에 줄바꿈 문자가 포함되지 않도록 제거
     filename[strcspn(filename, "\r\n")] = '\0';
 
-    if (loadFile(filename, messages, count, capacity) == 1) {
-        printf("총 %d개의 메시지를 불러왔습니다.\n", *count);
+    if (loadFile(filename, list)) {
+        printf("총 %d개의 메시지를 불러왔습니다.\n",
+            list->count);
     }
 }
 
-void menuBasicInfo(Message* messages, int count) {
+void menuBasicInfo(const SList* list) {
 
-    if (messages == NULL || count == 0) {
+    if (list->count == 0) {
         printf("먼저 대화 파일을 불러와 주세요.\n");
         return;
     }
 
     printf("\n========== 기본 정보 ==========\n");
-    printf("총 메시지 수: %d개\n", count);
-    printf("참여자 수: %d명\n", countMember(messages, count));
-    printf("===============================\n");
+    printf("총 메시지 수: %d개\n", list->count);
+    printf("참여자 수: %d명\n", countMember(list));
 }

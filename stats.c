@@ -1,33 +1,28 @@
-﻿
-#include <stdio.h>
-#include <string.h>
+﻿#include <string.h>
 #include "stats.h"
 
-int countMember(Message* messages, int count) {
+int countMember(const SList* list) {
+    int memberCount = 0;
 
-    int member = 0;
-    int duplicate;
+    for (Node* p = list->head->next;
+        p != list->tail; p = p->next) {
 
-    for (int i = 0; i < count; i++) {
+        int duplicate = 0;
 
-        duplicate = 0;
+        // 현재 노드보다 앞에 같은 참여자가 등장했는지 확인
+        for (Node* q = list->head->next;
+            q != p; q = q->next) {
 
-        // 동일한 참여자의 중복 집계를 방지하기 위해 이전 메시지 검사
-        for (int j = 0; j < i; j++) {
-
-            if (strcmp(messages[i].sender,
-                messages[j].sender) == 0) {
-
+            if (strcmp(p->data.sender, q->data.sender) == 0) {
                 duplicate = 1;
                 break;
             }
         }
 
-        // 처음 등장한 참여자만 집계
-        if (duplicate == 0) {
-            member++;
+        if (!duplicate) {
+            memberCount++;
         }
     }
 
-    return member;
+    return memberCount;
 }
