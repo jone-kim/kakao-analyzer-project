@@ -5,7 +5,7 @@
 #include "parser.h"
 #include "stats.h"
 
-// 입력 버퍼에 남아 있는 문자를 '\n'까지 버리는 함수
+// 이전 입력의 남은 문자가 다음 입력에 영향을 주지 않도록 제거
 static void clearInputBuffer(void) {
     int ch;
 
@@ -18,7 +18,6 @@ static void clearInputBuffer(void) {
     }
 }
 
-// 메뉴 출력 함수
 void printMenu(void) {
 
     printf("\n========== 카카오톡 분석기 ==========\n");
@@ -28,13 +27,12 @@ void printMenu(void) {
     printf("선택 > ");
 }
 
-// 메뉴 번호를 입력받는 함수
 int readChoice(void) {
     int choice;
 
     if (scanf("%d", &choice) != 1) {
 
-        // 입력이 끝났으면 종료(0)로 처리
+        // 입력이 끝나면 프로그램 종료로 처리
         if (feof(stdin)) {
             return 0;
         }
@@ -47,7 +45,6 @@ int readChoice(void) {
     return choice;
 }
 
-// 1. 파일 불러오기
 void menuLoadFile(Message** messages, int* count, int* capacity) {
     char filename[1024];
 
@@ -57,7 +54,7 @@ void menuLoadFile(Message** messages, int* count, int* capacity) {
         return;
     }
 
-    // 파일명 끝의 줄바꿈 문자 제거
+    // 파일 경로에 줄바꿈 문자가 포함되지 않도록 제거
     filename[strcspn(filename, "\r\n")] = '\0';
 
     if (loadFile(filename, messages, count, capacity) == 1) {
@@ -65,10 +62,8 @@ void menuLoadFile(Message** messages, int* count, int* capacity) {
     }
 }
 
-// 2. 기본 정보 출력
 void menuBasicInfo(Message* messages, int count) {
 
-    // 저장된 메시지가 없는 경우
     if (messages == NULL || count == 0) {
         printf("먼저 대화 파일을 불러와 주세요.\n");
         return;
