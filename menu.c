@@ -3,7 +3,7 @@
 #include <string.h>
 #include "menu.h"
 #include "parser.h"
-#include "calcul.h"
+#include "stats.h"
 
 // 입력 버퍼에 남아 있는 문자를 '\n'까지 버리는 함수
 static void clearInputBuffer(void) {

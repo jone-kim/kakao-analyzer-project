@@ -1,7 +1,7 @@
 ﻿#pragma warning(disable:4996)
 #include <stdio.h>
 #include <string.h>
-#include "calcul.h"
+#include "stats.h"
 
 // 참여자 수 계산 함수
 int countMember(Message* messages, int count) {

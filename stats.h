@@ -1,5 +1,5 @@
-﻿#ifndef CALCUL_H
-#define CALCUL_H
+﻿#ifndef STATS_H
+#define STATS_H
 
 #include "message.h"
 

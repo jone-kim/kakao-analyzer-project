@@ -20,7 +20,7 @@ kakao-analyzer-project/
 ├── main.c       # 메뉴 출력, 프로그램 전체 흐름
 ├── message.h/c  # Message 구조체, 동적 배열 저장(addMessage) · 해제(freeMessages)
 ├── parser.h/c   # 파일 읽기, 날짜 구분선 / 새 메시지 판별, 이름 · 시각 · 내용 분리
-└── calcul.h/c   # 참여자 수 계산
+└── stats.h/c   # 참여자 수 계산
 ```
 
 ## 빌드 & 실행
@@ -33,7 +33,7 @@ kakao-analyzer-project/
 **gcc**
 
 ```bash
-gcc -o kakao main.c message.c parser.c calcul.c
+gcc -o kakao main.c message.c parser.c stats.c
 ./kakao
 ```
 
