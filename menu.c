@@ -4,6 +4,7 @@
 #include "menu.h"
 #include "parser.h"
 #include "stats.h"
+#include "word.h"
 
 // 이전 입력의 남은 문자가 다음 입력에 영향을 주지 않도록 제거
 static void clearInputBuffer(void) {
@@ -24,6 +25,7 @@ void printMenu(void) {
     printf("1. 파일 불러오기\n");
     printf("2. 기본 정보 (총 메시지 수, 참여자 수)\n");
     printf("3. 시간대 / 요일별 메시지 수\n");
+    printf("4. 단어 빈도\n");
     printf("0. 종료\n");
     printf("선택 > ");
 }
@@ -102,4 +104,13 @@ void menuTimeStats(const SList* list) {
     for (int i = 0; i < 7; i++) {
         printf("%s: %d개\n", days[i], weekday[i]);
     }
+}
+void menuWordFrequency(const SList* list) {
+
+    if (list->count == 0) {
+        printf("먼저 대화 파일을 불러와 주세요.\n");
+        return;
+    }
+
+    printWordFrequency(list);
 }

@@ -25,6 +25,9 @@ int main(void) {
         else if (choice == 3) {
             menuTimeStats(&list);
         }
+        else if (choice == 4) {
+            menuWordFrequency(&list);
+        }
         else if (choice == 0) {
             break;
         }

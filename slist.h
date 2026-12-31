@@ -1,4 +1,4 @@
-#ifndef SLIST_H
+﻿#ifndef SLIST_H
 #define SLIST_H
 
 #include "message.h"

@@ -8,5 +8,5 @@ int readChoice(void);
 void menuLoadFile(SList* list);
 void menuBasicInfo(const SList* list);
 void menuTimeStats(const SList* list);
-
+void menuWordFrequency(const SList* list);
 #endif
