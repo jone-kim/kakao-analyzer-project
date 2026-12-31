@@ -1,4 +1,4 @@
-﻿#pragma warning(disable:4996)
+﻿#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -84,11 +84,11 @@ int splitMessage(char* line, char* date, Message* m) {
     char* p;
     char* q;
     char* start;
-    int len;
+    size_t len;
 
     p = strchr(line, ']');
 
-    len = (int)(p - line - 1);
+    len = (size_t)(p - line - 1);
 
     if (len >= sizeof(m->sender)) {
         return 0;
@@ -102,7 +102,7 @@ int splitMessage(char* line, char* date, Message* m) {
     start = p + 3;
     q = strchr(start, ']');
 
-    len = (int)(q - start);
+    len = (size_t)(q - start);
 
     if (len >= sizeof(m->time)) {
         return 0;
