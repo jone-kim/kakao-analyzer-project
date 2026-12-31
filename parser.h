@@ -8,13 +8,13 @@ int loadFile(char* filename, Message** messages,
     int* count, int* capacity);
 
 // 날짜 구분선 확인
-int dateLine(char* line);
+int isDateLine(char* line);
 
 // 새로운 메시지인지 확인
-int newMessage(char* line);
+int isNewMessage(char* line);
 
 // 날짜 정보 추출
-void dateCheck(char* line, char* date);
+void extractDate(char* line, char* date);
 
 // 이름, 시각, 내용 분리
 int splitMessage(char* line, char* date, Message* m);

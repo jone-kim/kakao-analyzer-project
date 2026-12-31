@@ -5,7 +5,7 @@
 #include "parser.h"
 
 // 날짜 구분선인지 확인하는 함수
-int dateLine(char* line) {
+int isDateLine(char* line) {
     int year, month, day;
 
     if (strncmp(line, "--------------- ", 16) == 0 &&
@@ -19,7 +19,7 @@ int dateLine(char* line) {
 }
 
 // 새로운 메시지인지 확인하는 함수
-int newMessage(char* line) {
+int isNewMessage(char* line) {
     char* p;
     char* q;
     char ampm[20];
@@ -77,7 +77,7 @@ int newMessage(char* line) {
 }
 
 // 날짜 구분선에서 날짜를 추출하는 함수
-void dateCheck(char* line, char* date) {
+void extractDate(char* line, char* date) {
     int year, month, day;
 
     // 날짜 정보를 정수로 추출
@@ -208,15 +208,15 @@ int loadFile(char* filename, Message** messages,
         line[strcspn(line, "\r\n")] = '\0';
 
         // 날짜 구분선인 경우
-        if (dateLine(line)) {
+        if (isDateLine(line)) {
 
             // 날짜 갱신
-            dateCheck(line, date);
+            extractDate(line, date);
             hasMessage = 0;
         }
 
         // 새로운 메시지인 경우
-        else if (newMessage(line)) {
+        else if (isNewMessage(line)) {
 
             // 날짜가 나오기 전의 내용은 무시
             if (date[0] == '\0') {
